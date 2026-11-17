@@ -127,6 +127,36 @@
         </form>
     </dialog>
 
+    <dialog class="review profile" id="profile" aria-labelledby="profile-name">
+        <div class="review__inner">
+            <header class="profile__head">
+                <div class="profile__photo" id="profile-photo"></div>
+                <div class="profile__id">
+                    <p class="profile__post" id="profile-post"></p>
+                    <h2 class="profile__name" id="profile-name"></h2>
+                    <p class="profile__name-bn" id="profile-name-bn"></p>
+                    <p class="profile__chips" id="profile-chips"></p>
+                </div>
+                <button type="button" class="icon-btn profile__close" data-close-profile aria-label="Close">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
+            </header>
+            <div class="review__body profile__body" id="profile-body"></div>
+            <footer class="review__foot profile__foot">
+                <div class="profile__nav">
+                    <button type="button" class="icon-btn" id="profile-prev" aria-label="Previous candidate">
+                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <span class="profile__counter" id="profile-counter"></span>
+                    <button type="button" class="icon-btn" id="profile-next" aria-label="Next candidate">
+                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                </div>
+                <button type="button" class="btn btn--primary" id="profile-toggle"></button>
+            </footer>
+        </div>
+    </dialog>
+
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <div id="print-root" aria-hidden="true"></div>
@@ -134,6 +164,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
     <script src="data/candidates.js" defer></script>
+    <script src="data/profiles.js" defer></script>
     <script src="assets/app.js" defer></script>
 </body>
 </html>

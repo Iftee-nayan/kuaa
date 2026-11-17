@@ -2,6 +2,7 @@
     'use strict';
 
     const { election, positions, candidates } = window.BALLOT;
+    const profiles = window.BALLOT.profiles || {};
     const STORAGE_KEY = 'kuaa-ballot-2026';
 
     /* ---------- Data ---------- */
@@ -80,6 +81,7 @@
 
     /* ---------- Render ballot ---------- */
     const checkSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const eyeSvg = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.9"/></svg>';
 
     const renderCard = (candidate) => {
         const meta = [
@@ -88,17 +90,20 @@
         ].filter(Boolean).join(' · ');
 
         return `
-            <label class="card" data-id="${candidate.id}">
-                <input type="checkbox" value="${candidate.id}" aria-label="${escapeHtml(candidate.name)}">
-                <span class="check">${checkSvg}</span>
-                ${photoHtml(candidate)}
-                <span class="info">
-                    <span class="name" data-field="name">${escapeHtml(candidate.name)}</span>
-                    ${candidate.nameBn ? `<span class="name-bn">${escapeHtml(candidate.nameBn)}</span>` : ''}
-                    ${meta ? `<span class="meta">${meta}</span>` : ''}
-                    ${candidate.profession ? `<span class="job" title="${escapeHtml(candidate.profession)}">${escapeHtml(candidate.profession)}</span>` : ''}
-                </span>
-            </label>`;
+            <div class="card" data-id="${candidate.id}">
+                <label class="card__select">
+                    <input type="checkbox" value="${candidate.id}" aria-label="${escapeHtml(candidate.name)}">
+                    <span class="check">${checkSvg}</span>
+                    ${photoHtml(candidate)}
+                    <span class="info">
+                        <span class="name" data-field="name">${escapeHtml(candidate.name)}</span>
+                        ${candidate.nameBn ? `<span class="name-bn">${escapeHtml(candidate.nameBn)}</span>` : ''}
+                        ${meta ? `<span class="meta">${meta}</span>` : ''}
+                        ${candidate.profession ? `<span class="job" title="${escapeHtml(candidate.profession)}">${escapeHtml(candidate.profession)}</span>` : ''}
+                    </span>
+                </label>
+                <button type="button" class="card__view" data-view="${candidate.id}" aria-label="View details of ${escapeHtml(candidate.name)}" title="View details">${eyeSvg}</button>
+            </div>`;
     };
 
     const renderBallot = () => {
@@ -211,11 +216,11 @@
     };
 
     /* ---------- Interactions ---------- */
-    const onToggle = (input) => {
-        const candidate = candidateById.get(input.value);
+    /** Selects or deselects a candidate, respecting seat limits. Returns false when the change was refused. */
+    const setSelected = (candidate, wantSelected) => {
         const position = positionById.get(candidate.position);
 
-        if (!input.checked) {
+        if (!wantSelected) {
             state.selected.delete(candidate.id);
         } else {
             const chosen = selectedIn(position.id);
@@ -224,9 +229,8 @@
                     chosen.forEach((other) => state.selected.delete(other.id));
                     toast(`${position.name}: switched to ${candidate.name}`);
                 } else {
-                    input.checked = false;
                     toast(`You can choose up to ${position.seats} for ${position.name}. Untick one first.`);
-                    return;
+                    return false;
                 }
             }
             state.selected.add(candidate.id);
@@ -234,11 +238,111 @@
 
         storage.save();
         update();
+        return true;
+    };
+
+    const onToggle = (input) => {
+        if (!setSelected(candidateById.get(input.value), input.checked)) { input.checked = false; }
+    };
+
+    /* ---------- Candidate profile dialog ---------- */
+    const PROFILE_SECTIONS = [
+        { key: 'education', title: 'Education', icon: '<path d="M2 9l10-5 10 5-10 5L2 9z M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>' },
+        { key: 'career', title: 'Profession & career', icon: '<path d="M3 8h18v11H3z M9 8V5h6v3 M3 13h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>' },
+        { key: 'affiliations', title: 'Affiliations & activities', icon: '<circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5 M16 5.2a3 3 0 010 5.6 M18 13.8c1.8.6 3 2.3 3 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' },
+        { key: 'highlights', title: 'Achievements & highlights', icon: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>' },
+    ];
+
+    let profileId = null;
+
+    const renderProfileToggle = () => {
+        const candidate = candidateById.get(profileId);
+        const isSelected = state.selected.has(candidate.id);
+        const button = $('#profile-toggle');
+        button.classList.toggle('btn--primary', !isSelected);
+        button.classList.toggle('btn--selected', isSelected);
+        button.setAttribute('aria-pressed', String(isSelected));
+        button.innerHTML = isSelected
+            ? `${checkSvg.replace('stroke="#fff"', 'stroke="currentColor"')}<span>Selected · tap to remove</span>`
+            : '<span>Select this candidate</span>';
+    };
+
+    const openProfile = (id) => {
+        const candidate = candidateById.get(id);
+        if (!candidate) { return; }
+        profileId = id;
+
+        const position = positionById.get(candidate.position);
+        const profile = profiles[id] || {};
+
+        $('#profile-photo').innerHTML = photoHtml(candidate, 'profile__img');
+        swapBrokenPhotos($('#profile-photo'));
+        $('#profile-post').innerHTML = `${escapeHtml(position.name)} <span class="bn">${escapeHtml(position.nameBn)}</span>`;
+        $('#profile-name').textContent = candidate.name;
+        $('#profile-name-bn').textContent = candidate.nameBn || '';
+        $('#profile-name-bn').hidden = !candidate.nameBn;
+        $('#profile-chips').innerHTML = [
+            candidate.studentId && `<span class="chip">Student ID <b>${escapeHtml(candidate.studentId)}</b></span>`,
+            candidate.discipline && `<span class="chip">${escapeHtml(candidate.discipline)}</span>`,
+        ].filter(Boolean).join('');
+
+        const sections = PROFILE_SECTIONS
+            .filter((section) => (profile[section.key] || []).length)
+            .map((section) => `
+                <section class="profile__section">
+                    <h3><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">${section.icon}</svg>${section.title}</h3>
+                    <ul>${profile[section.key].map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+                </section>`)
+            .join('');
+
+        $('#profile-body').innerHTML = sections || `
+            <section class="profile__section">
+                <h3>Profession</h3>
+                <p>${escapeHtml(candidate.profession || 'No further details were provided for this candidate.')}</p>
+            </section>`;
+        $('#profile-body').scrollTop = 0;
+
+        const index = candidates.indexOf(candidate);
+        $('#profile-counter').textContent = `${index + 1} / ${candidates.length}`;
+        $('#profile-prev').disabled = index === 0;
+        $('#profile-next').disabled = index === candidates.length - 1;
+
+        renderProfileToggle();
+
+        const dialog = $('#profile');
+        if (!dialog.open) { dialog.showModal(); }
+    };
+
+    const stepProfile = (delta) => {
+        const index = candidates.indexOf(candidateById.get(profileId)) + delta;
+        if (candidates[index]) { openProfile(candidates[index].id); }
     };
 
     const bindEvents = () => {
         $('#positions').addEventListener('change', (event) => {
             if (event.target.matches('.card input')) { onToggle(event.target); }
+        });
+
+        $('#positions').addEventListener('click', (event) => {
+            const viewButton = event.target.closest('[data-view]');
+            if (viewButton) { openProfile(viewButton.dataset.view); }
+        });
+
+        const profileDialog = $('#profile');
+        profileDialog.addEventListener('click', (event) => {
+            // Clicking the dimmed backdrop (the dialog element itself) closes it.
+            if (event.target === profileDialog || event.target.closest('[data-close-profile]')) { profileDialog.close(); }
+        });
+        profileDialog.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft') { stepProfile(-1); }
+            if (event.key === 'ArrowRight') { stepProfile(1); }
+        });
+        $('#profile-prev').addEventListener('click', () => stepProfile(-1));
+        $('#profile-next').addEventListener('click', () => stepProfile(1));
+        $('#profile-toggle').addEventListener('click', () => {
+            const candidate = candidateById.get(profileId);
+            setSelected(candidate, !state.selected.has(candidate.id));
+            renderProfileToggle();
         });
 
         let searchTimer;

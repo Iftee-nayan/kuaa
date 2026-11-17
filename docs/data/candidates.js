@@ -17,9 +17,9 @@ window.BALLOT = {
         { id: 'president', name: 'President', nameBn: 'সভাপতি', seats: 1 },
         { id: 'vice-president', name: 'Vice President', nameBn: 'সহ-সভাপতি', seats: 5 },
         { id: 'general-secretary', name: 'General Secretary', nameBn: 'সাধারণ সম্পাদক', seats: 1 },
+        { id: 'treasurer', name: 'Treasurer', nameBn: 'কোষাধ্যক্ষ', seats: 1 },
         { id: 'joint-secretary', name: 'Joint Secretary', nameBn: 'যুগ্ম সম্পাদক', seats: 2 },
         { id: 'organizing-secretary', name: 'Organizing Secretary', nameBn: 'সাংগঠনিক সম্পাদক', seats: 3 },
-        { id: 'treasurer', name: 'Treasurer', nameBn: 'কোষাধ্যক্ষ', seats: 1 },
         { id: 'office-secretary', name: 'Office Management Secretary', nameBn: 'দপ্তর সম্পাদক', seats: 1 },
         { id: 'asst-office-secretary', name: 'Assistant Secretary, Office Management', nameBn: 'সহ-দপ্তর সম্পাদক', seats: 1 },
         { id: 'pr-secretary', name: 'Public Relations Secretary', nameBn: 'জনসংযোগ সম্পাদক', seats: 1 },
@@ -50,14 +50,14 @@ window.BALLOT = {
 
         { id: 'c07', position: 'general-secretary', name: 'Abul Kalam Mohammad Nazmul Islam (Nayan)', nameBn: 'আবুল কালাম মোহাম্মদ নাজমুল ইসলাম (নয়ন)', studentId: '000341', discipline: 'Business Administration', profession: 'Owner, Go Kidz Playzone · Ex Chief Commercial Officer, Axentec PLC', photo: 'photos/07.jpg' },
 
+        { id: 'c13', position: 'treasurer', name: 'Md. Moniruzzaman', nameBn: 'মোঃ মনিরুজ্জামান', studentId: '000611', discipline: 'Fisheries & Marine Resource Technology', profession: 'Assistant General Manager, Agrani Bank PLC', photo: 'photos/13.jpg' },
+
         { id: 'c08', position: 'joint-secretary', name: 'Subroto Guha', nameBn: 'সুব্রত গুহ', studentId: '010723', discipline: 'Biotechnology & Genetic Engineering', profession: 'Sr. Business Development Manager, Corning Incorporated', photo: 'photos/08.jpg' },
         { id: 'c09', position: 'joint-secretary', name: 'Md Rejaur Rahman', nameBn: 'মোঃ রেজাউর রহমান', studentId: '030413', discipline: 'Urban & Rural Planning', profession: 'Managing Director, Geo Planning for Advanced Development (GPAD) Ltd', photo: 'photos/09.jpg' },
 
         { id: 'c10', position: 'organizing-secretary', name: 'Md. Rashidul Islam', nameBn: 'মোঃ রাশেদুল ইসলাম', studentId: '010805', discipline: 'Agrotechnology', profession: 'Manager – Business Operation (Pusti), T.K Group', photo: 'photos/10.jpg' },
         { id: 'c11', position: 'organizing-secretary', name: 'Md. Shahidul Islam (Shahid)', nameBn: 'মোঃ শহিদুল ইসলাম (শহিদ)', studentId: '081638', discipline: 'Sociology', profession: 'Assistant Controller of Examinations, Khulna University', photo: 'photos/11.jpg' },
         { id: 'c12', position: 'organizing-secretary', name: 'Md. Zahidul Haque', nameBn: 'মোঃ জাহিদুল হক', studentId: '010348', discipline: 'Business Administration', profession: 'General Manager, bKash Limited', photo: 'photos/12.jpg' },
-
-        { id: 'c13', position: 'treasurer', name: 'Md. Moniruzzaman', nameBn: 'মোঃ মনিরুজ্জামান', studentId: '000611', discipline: 'Fisheries & Marine Resource Technology', profession: 'Assistant General Manager, Agrani Bank PLC', photo: 'photos/13.jpg' },
 
         { id: 'c14', position: 'office-secretary', name: 'Md. Abdul Hai', nameBn: 'মোঃ আব্দুল হাই', studentId: '040830', discipline: 'Agrotechnology', profession: 'First Assistant Vice President, Islami Bank Bangladesh PLC', photo: 'photos/14.jpg' },
         { id: 'c15', position: 'asst-office-secretary', name: 'Md. Fahad Al Zobayer', nameBn: 'মোঃ ফাহাদ আল জোবায়ের', studentId: '150617', discipline: 'Fisheries & Marine Resource Technology', profession: 'Lecturer, FMRT Discipline, Khulna University', photo: 'photos/15.jpg' },
