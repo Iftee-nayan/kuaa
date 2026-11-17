@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Ballot · KUAA Election 2026</title>
+    <meta name="description" content="Plan your KUAA Election 2026 ballot: tick your preferred candidates for every post and download your list as PDF or Excel. No login, nothing is uploaded.">
+    <meta name="theme-color" content="#0d2747">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d2747'/%3E%3Cpath d='M18 33l9 9 19-20' fill='none' stroke='%23f5c542' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <a class="skip-link" href="#ballot">Skip to ballot</a>
+
+    <header class="hero">
+        <div class="hero__inner">
+            <div class="hero__intro">
+                <p class="eyebrow">Khulna University Alumni Association</p>
+                <h1 class="hero__title">KUAA Election <span>2026</span></h1>
+                <p class="hero__lead bn">সকল প্রার্থী এক জায়গায়।<br>ভোট হউক তথ্যভিত্তিক — আপনার ভোট, আপনার সিদ্ধান্ত।</p>
+                <div class="hero__badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    My Ballot
+                </div>
+            </div>
+            <ul class="hero__benefits bn" aria-label="Why use My Ballot">
+                <li><span class="tick-icon"></span>ভোট দেওয়ার সময় বাঁচবে</li>
+                <li><span class="tick-icon"></span>৫০টি পদের ভোট নির্বাচনে বিভ্রান্তি কমবে</li>
+                <li><span class="tick-icon"></span>স্বাধীনভাবে, তথ্যের ভিত্তিতে সিদ্ধান্ত নিতে সাহায্য করবে</li>
+                <li><span class="tick-icon"></span>পছন্দের প্রার্থীকে ভুলে যাওয়ার আশঙ্কা কমবে</li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container" id="ballot">
+        <section class="notice bn" aria-label="How it works">
+            <ol class="steps">
+                <li><span class="steps__num">১</span><div><strong>প্রার্থী বাছাই করুন</strong><br>প্রতিটি পদের পাশে পছন্দের প্রার্থীর ঘরে টিক দিন।</div></li>
+                <li><span class="steps__num">২</span><div><strong>রিভিউ করুন</strong><br>কোন পদ বাকি আছে তা নিচের বার থেকে দেখে নিন।</div></li>
+                <li><span class="steps__num">৩</span><div><strong>ডাউনলোড করুন</strong><br>আপনার তালিকা PDF বা Excel হিসেবে সংরক্ষণ করুন।</div></li>
+            </ol>
+            <p class="notice__privacy"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" fill="none" stroke="currentColor" stroke-width="2"/></svg>কোনো লগইন নেই। আপনার বাছাই শুধু আপনার ডিভাইসেই থাকে — কোথাও পাঠানো হয় না। এটি অফিসিয়াল ব্যালট নয়, শুধু পরিকল্পনার সহায়ক।</p>
+        </section>
+
+        <section class="toolbar" aria-label="Selection tools">
+            <div class="toolbar__row">
+                <div class="progress">
+                    <div class="progress__label">
+                        <span>My selection progress</span>
+                        <strong><span data-count>0</span> / <span data-total>0</span></strong>
+                    </div>
+                    <div class="progress__track" role="progressbar" aria-label="Selection progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress__bar"></div></div>
+                </div>
+            </div>
+            <div class="toolbar__row toolbar__row--controls">
+                <label class="search">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <span class="sr-only">Search candidates</span>
+                    <input type="search" id="search" placeholder="Search name, student ID, discipline or post" autocomplete="off">
+                </label>
+                <div class="segmented" role="group" aria-label="Show">
+                    <button type="button" class="is-active" data-filter="all" aria-pressed="true">All</button>
+                    <button type="button" data-filter="selected" aria-pressed="false">My picks</button>
+                    <button type="button" data-filter="pending" aria-pressed="false">Pending posts</button>
+                </div>
+                <button type="button" class="btn btn--ghost" id="clear-all">Clear all</button>
+            </div>
+            <nav class="jump" aria-label="Jump to post" id="jump-nav"></nav>
+        </section>
+
+        <div id="positions"></div>
+
+        <p class="empty-results" id="empty-results" hidden>No candidates match your search.</p>
+
+        <footer class="site-footer">
+            <p>Independent voter planning tool for KUAA Election 2026. Candidate information compiled from published candidate profiles; corrections are welcome.</p>
+        </footer>
+    </main>
+
+    <div class="action-bar" role="region" aria-label="Your ballot">
+        <div class="action-bar__progress" aria-hidden="true"><div class="progress__bar"></div></div>
+        <div class="action-bar__inner">
+            <div class="action-bar__status">
+                <strong><span data-count>0</span> / <span data-total>0</span></strong>
+                <span class="action-bar__hint" id="action-hint">selected</span>
+            </div>
+            <div class="action-bar__buttons">
+                <button type="button" class="btn btn--outline" data-export="excel" disabled>
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4h16v16H4z M4 9.5h16 M4 15h16 M10 4v16" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+                    <span>Excel</span>
+                </button>
+                <button type="button" class="btn btn--primary" id="open-review" disabled>
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>Review &amp; Download</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <dialog class="review" id="review" aria-labelledby="review-title">
+        <form method="dialog" class="review__inner">
+            <header class="review__head">
+                <div>
+                    <h2 id="review-title">Review your ballot</h2>
+                    <p class="review__sub" id="review-sub"></p>
+                </div>
+                <button class="icon-btn" value="close" aria-label="Close">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
+            </header>
+            <div class="review__body">
+                <div class="review__warning" id="review-warning" hidden></div>
+                <label class="field">
+                    <span>Your name <em>(optional, printed on your sheet)</em></span>
+                    <input type="text" id="voter-name" maxlength="60" autocomplete="name">
+                </label>
+                <ol class="review__list" id="review-list"></ol>
+            </div>
+            <footer class="review__foot">
+                <button type="button" class="btn btn--ghost" data-export="print">Print</button>
+                <button type="button" class="btn btn--outline" data-export="excel">Download Excel</button>
+                <button type="button" class="btn btn--primary" data-export="pdf">Download PDF</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div id="print-root" aria-hidden="true"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+    <script src="data/candidates.js" defer></script>
+    <script src="assets/app.js" defer></script>
+</body>
+</html>
